@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1인칭 피하기게임 - 해골 감옥 탈출</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="vignette"></div>
+  <div id="danger"></div>
+  <div id="hitflash"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div id="hud-stage"></div>
+      <div id="hud-keys"></div>
+      <div id="hud-lives"></div>
+    </div>
+    <div id="hud-top"><span id="hud-time"></span><span id="hud-score"></span></div>
+    <canvas id="minimap"></canvas>
+    <div id="stamina"><div id="stamina-fill"></div></div>
+    <div id="toast"></div>
+    <div id="warn"></div>
+    <div id="crosshair"></div>
+  </div>
+
+  <!-- Title -->
+  <div id="scr-title" class="screen">
+    <div class="panel">
+      <h1>1인칭 피하기게임</h1>
+      <div class="sub">— 해골 감옥 탈출 —</div>
+      <p class="story">감옥에 갇힌 당신. 깨어난 해골과 마녀를 피해<br>스테이지마다 숨겨진 <b>열쇠</b>를 모두 모아 <b>문</b>을 통과하라.</p>
+      <div class="controls">
+        <div><kbd>↑</kbd><kbd>↓</kbd> 앞 / 뒤 이동</div>
+        <div><kbd>←</kbd><kbd>→</kbd> 방향 회전</div>
+        <div><kbd>A</kbd><kbd>D</kbd> 옆걸음</div>
+        <div><kbd>Shift</kbd> 달리기</div>
+        <div><kbd>클릭</kbd> 마우스로 둘러보기</div>
+        <div><kbd>M</kbd> 지도 · <kbd>P</kbd> 일시정지</div>
+      </div>
+      <ul class="rules">
+        <li>해골에게 <b>3번</b> 닿으면 실패</li>
+        <li>열쇠를 다 모으지 못하고 문을 통과하면 실패</li>
+        <li>1 스테이지 열쇠 3개 · 2 스테이지 5개 · 3 스테이지 10개</li>
+      </ul>
+      <div id="loading">에셋 불러오는 중… <span id="load-pct">0%</span></div>
+      <div class="buttons">
+        <button id="btn-start" disabled>게임 시작</button>
+        <button id="btn-board" class="ghost">점수 순위표</button>
+      </div>
+      <div class="credit">3D 캐릭터: KayKit Character Pack: Skeletons by Kay Lousberg (CC0)</div>
+    </div>
+  </div>
+
+  <!-- Stage intro -->
+  <div id="scr-intro" class="screen hidden">
+    <div class="card">
+      <div id="intro-stage" class="stage-label"></div>
+      <h2 id="intro-title"></h2>
+      <p id="intro-desc"></p>
+      <div class="hint">아무 키나 누르면 시작</div>
+    </div>
+  </div>
+
+  <!-- Stage clear -->
+  <div id="scr-clear" class="screen hidden">
+    <div class="card">
+      <div class="stage-label good">STAGE CLEAR</div>
+      <h2 id="clear-title"></h2>
+      <table id="clear-table"></table>
+      <button id="btn-next">다음 스테이지 ▶</button>
+    </div>
+  </div>
+
+  <!-- Game over / victory -->
+  <div id="scr-end" class="screen hidden">
+    <div class="card">
+      <div id="end-label" class="stage-label"></div>
+      <h2 id="end-title"></h2>
+      <p id="end-reason"></p>
+      <div class="final">최종 점수 <span id="end-score">0</span></div>
+      <div class="name-row">
+        <input id="name-input" maxlength="12" placeholder="이름을 입력하세요" autocomplete="off">
+        <button id="btn-save">순위 등록</button>
+      </div>
+      <button id="btn-skip" class="ghost">등록하지 않고 순위표 보기</button>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div id="scr-board" class="screen hidden">
+    <div class="card wide">
+      <div class="stage-label">LEADERBOARD</div>
+      <h2>점수 순위표</h2>
+      <table id="board-table"></table>
+      <div class="buttons">
+        <button id="btn-retry">다시 하기</button>
+        <button id="btn-title" class="ghost">타이틀로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="scr-pause" class="screen hidden">
+    <div class="card">
+      <h2>일시정지</h2>
+      <p>P 키를 누르거나 아래 버튼으로 계속하세요.</p>
+      <div class="buttons">
+        <button id="btn-resume">계속하기</button>
+        <button id="btn-quit" class="ghost">타이틀로</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
